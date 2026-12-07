@@ -3816,10 +3816,13 @@ document.querySelectorAll(".work-media").forEach((media) => {
 
   const source = video.querySelector("source");
 
-  if (source && !source.hasAttribute("src")) {
+ function loadVideo() {
+  if (source && !source.hasAttribute("src") && source.dataset.src) {
     source.src = source.dataset.src;
+    source.removeAttribute("data-src");
     video.load();
   }
+}
   if (media.classList.contains("size-cake")) {
   video.addEventListener("loadedmetadata", () => {
     console.log("CAKE DURATION:", video.duration);
@@ -3981,6 +3984,7 @@ video.addEventListener("loadedmetadata", () => {
   video.addEventListener("pause", updateButton);
 
   async function playVideo() {
+    loadVideo();
     document.querySelectorAll(".work-video").forEach((other) => {
       if (other !== video) {
         other.pause();
@@ -4097,6 +4101,16 @@ video.setAttribute("disablePictureInPicture", "");
 video.addEventListener("contextmenu", (event) => {
   event.preventDefault();
 });
+    const detailSource = video.querySelector("source");
+
+    if (
+      detailSource &&
+      !detailSource.hasAttribute("src") &&
+      detailSource.dataset.src
+    ) {
+      detailSource.src = detailSource.dataset.src;
+      detailSource.removeAttribute("data-src");
+    }
     if (filmId === "cake") {
   video.querySelector("source").src = "videos/optimized/cake.mp4";
   video.querySelector("source").removeAttribute("data-src");
