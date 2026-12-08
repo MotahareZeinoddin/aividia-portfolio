@@ -2976,27 +2976,27 @@
         </div>
       </div>
      
+
 <div class="hero-art" aria-label="شو‌ریل ویدیوهای ai.vidia">
 
-<video
-  class="showreel-video"
-  autoplay
-  muted
-  loop
-  playsinline
-  preload="auto"
-  controlsList="nodownload"
-  disablePictureInPicture
-  draggable="false"
-  oncontextmenu="return false"
->
-  <source src="videos/compressed/Showreel-test2.mp4" type="video/mp4">
-  مرورگر شما از پخش ویدیو پشتیبانی نمی‌کند.
-</video>
-
-   
+  <video
+    class="showreel-video"
+    muted
+    loop
+    playsinline
+    preload="none"
+    poster="images/previews/showreel.jpg"
+    controlsList="nodownload"
+    disablePictureInPicture
+    draggable="false"
+    oncontextmenu="return false"
+  >
+    <source data-src="videos/compressed/Showreel-test2.mp4" type="video/mp4">
+    مرورگر شما از پخش ویدیو پشتیبانی نمی‌کند.
+  </video>
 
 </div>
+
 
   </header>
 
@@ -4149,6 +4149,24 @@ backLink.href = "index.html#portfolio";
 
 });
 </script>
+
+
+<script>
+window.addEventListener("load", function () {
+  const video = document.querySelector(".showreel-video");
+  const source = video?.querySelector("source[data-src]");
+
+  if (!video || !source) return;
+
+  source.src = source.dataset.src;
+  video.load();
+
+  video.play().catch(function (error) {
+    console.log("Showreel autoplay:", error);
+  });
+}, { once: true });
+</script>
+
 </body>
 </html>
 
