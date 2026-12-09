@@ -3893,83 +3893,81 @@ document.querySelectorAll(".work-media").forEach((media) => {
   }
 
   // به‌روزرسانی تایم‌لاین
-  let isSeeking = false;
-  let pendingSeek = null;
+ 
+let isSeeking = false;
+let pendingSeek = null;
+let pendingPlaybackAfterSeek = false;
 
-  function updateProgress() {
-    if (!Number.isFinite(video.duration) || video.duration <= 0) return;
+function updateProgress() {
+  if (!Number.isFinite(video.duration) || video.duration <= 0) return;
 
-    if (!isSeeking) {
-      const percent = (video.currentTime / video.duration) * 100;
-      progress.value = percent;
-      progress.style.setProperty("--progress", `${percent}%`);
-    }
-
-    currentTime.textContent = formatTime(
-      isSeeking && pendingSeek !== null
-        ? pendingSeek
-        : video.currentTime
-    );
-
-    durationTime.textContent = formatTime(video.duration);
+  if (!isSeeking) {
+    const percent = (video.currentTime / video.duration) * 100;
+    progress.value = percent;
+    progress.style.setProperty("--progress", `${percent}%`);
   }
 
-  video.addEventListener("timeupdate", updateProgress);
-  video.addEventListener("loadedmetadata", updateProgress);
-  if (media.classList.contains("size-cake")) {
-  video.addEventListener("seeked", () => {
-    console.log("Cake seeked:", video.currentTime);
-  });
-
-  video.addEventListener("seeking", () => {
-    console.log("Cake seeking:", video.currentTime);
-  });
-}
-video.addEventListener("loadedmetadata", () => {
-  console.log("Cake duration:", video.duration);
-
-  console.log(
-    "Cake seekable:",
-    Array.from(
-      { length: video.seekable.length },
-      (_, i) => ({
-        start: video.seekable.start(i),
-        end: video.seekable.end(i)
-      })
-    )
+  currentTime.textContent = formatTime(
+    isSeeking && pendingSeek !== null
+      ? pendingSeek
+      : video.currentTime
   );
-});
-  video.addEventListener("durationchange", updateProgress);
 
-  // انتخاب زمان با موس یا لمس
-  function startSeeking() {
-    if (!Number.isFinite(video.duration) || video.duration <= 0) return;
-    isSeeking = true;
-  }
+  durationTime.textContent = formatTime(video.duration);
+}
 
-  function previewSeek() {
-    if (!Number.isFinite(video.duration) || video.duration <= 0) return;
+function startSeeking() {
+  if (!Number.isFinite(video.duration) || video.duration <= 0) return;
+  if (progress.disabled) return;
 
-    pendingSeek = (Number(progress.value) / 100) * video.duration;
+  isSeeking = true;
+}
 
-    progress.style.setProperty("--progress", `${progress.value}%`);
-    currentTime.textContent = formatTime(pendingSeek);
-  }
+function previewSeek() {
+  if (!Number.isFinite(video.duration) || video.duration <= 0) return;
 
-  function finishSeeking() {
-    if (!isSeeking || pendingSeek === null) return;
+  pendingSeek = (Number(progress.value) / 100) * video.duration;
 
-    const targetTime = Math.max(
-      0,
-      Math.min(pendingSeek, video.duration)
-    );
+  progress.style.setProperty("--progress", `${progress.value}%`);
+  currentTime.textContent = formatTime(pendingSeek);
+}
 
-    isSeeking = false;
-    video.currentTime = targetTime;
-    pendingSeek = null;
+function playAfterSeekIfReady() {
+  if (!pendingPlaybackAfterSeek) return;
+  if (video.seeking || video.readyState < 3) return;
 
-    updateProgress();
-  }
+  pendingPlaybackAfterSeek = false;
+  playVideo();
+}
+
+function finishSeeking() {
+  if (!isSeeking || pendingSeek === null) return;
+
+  const targetTime = Math.max(
+    0,
+    Math.min(pendingSeek, video.duration)
+  );
+
+  isSeeking = false;
+  pendingSeek = null;
+  pendingPlaybackAfterSeek = true;
+
+  currentTime.textContent = formatTime(targetTime);
+
+  video.currentTime = targetTime;
+
+  playAfterSeekIfReady();
+}
+
+video.addEventListener("seeked", playAfterSeekIfReady);
+video.addEventListener("canplay", playAfterSeekIfReady);
+video.addEventListener("seeked", updateProgress);
+progress.disabled = true;
+
+video.addEventListener("loadedmetadata", () => {
+  progress.disabled = false;
+  updateProgress();
+}, { once: true });
 
   progress.addEventListener("pointerdown", startSeeking);
   progress.addEventListener("input", previewSeek);
