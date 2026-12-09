@@ -4056,53 +4056,6 @@ video.addEventListener("loadedmetadata", () => {
 </script>
 
 <script>
-/* ===== SEQUENTIAL VIDEO PRELOADING ===== */
-
-window.addEventListener("load", async function () {
-  const videos = Array.from(
-    document.querySelectorAll(".work-video")
-  );
-
-  for (const video of videos) {
-    const source = video.querySelector("source");
-
-    if (!source) continue;
-
-    // ویدیوهایی که قبلاً منبع دارند، رد می‌شوند
-    if (source.hasAttribute("src")) continue;
-
-    if (!source.dataset.src) continue;
-
-    // فقط آماده‌سازی؛ بدون پخش خودکار
-    video.preload = "auto";
-    source.src = source.dataset.src;
-    source.removeAttribute("data-src");
-
-    video.load();
-
-    // منتظر آماده شدن اولین بخش قابل پخش می‌مانیم
-    await new Promise((resolve) => {
-      if (video.readyState >= 3) {
-        resolve();
-        return;
-      }
-
-      const finish = () => {
-        clearTimeout(timeout);
-        video.removeEventListener("canplay", finish);
-        video.removeEventListener("error", finish);
-        resolve();
-      };
-
-      const timeout = setTimeout(finish, 15000);
-
-      video.addEventListener("canplay", finish, { once: true });
-      video.addEventListener("error", finish, { once: true });
-    });
-  }
-}, { once: true });
-</script>
-
 <script>
 /* ===== AI.VIDIA FILM DETAIL ROUTER ===== */
 
