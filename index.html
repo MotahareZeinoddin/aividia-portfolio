@@ -4150,12 +4150,30 @@ window.addEventListener("load", function () {
 
   if (!video || !source) return;
 
-  source.src = source.dataset.src;
-  video.load();
+  // ابتدا اجازه می‌دهیم صفحه کاملاً نمایش داده شود
+  const startShowreel = () => {
+    if (!source.dataset.src) return;
 
-  video.play().catch(function (error) {
-    console.log("Showreel autoplay:", error);
-  });
+    video.preload = "auto";
+    source.src = source.dataset.src;
+    source.removeAttribute("data-src");
+
+    video.load();
+
+    // شروع پخش پس از آماده شدن بخش ابتدایی ویدئو
+    video.addEventListener("canplay", function playShowreel() {
+      video.play().catch(function (error) {
+        console.log("Showreel autoplay:", error);
+      });
+    }, { once: true });
+  };
+
+  // تأخیر کوتاه برای اولویت دادن به نمایش صفحه
+  if ("requestIdleCallback" in window) {
+    requestIdleCallback(startShowreel, { timeout: 2500 });
+  } else {
+    setTimeout(startShowreel, 1800);
+  }
 }, { once: true });
 </script>
 
