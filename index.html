@@ -2828,6 +2828,34 @@
     margin: -15px 0 22px auto;
   }
 }
+
+
+/* ===== AI.VIDIA GOLD VIDEO LOADER ===== */
+
+.work-media.is-loading::after {
+  content: "";
+  position: absolute;
+  z-index: 5;
+  top: 50%;
+  left: 50%;
+  width: 44px;
+  height: 44px;
+  margin: -22px;
+  border: 3px solid rgba(218, 184, 127, 0.22);
+  border-top-color: #f2d9a6;
+  border-right-color: #c69b61;
+  border-radius: 50%;
+  animation: vidia-spin 0.8s linear infinite;
+  pointer-events: none;
+  filter: drop-shadow(0 0 7px rgba(218, 184, 127, 0.55));
+}
+
+@keyframes vidia-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
 </style>
 
 
@@ -3978,6 +4006,37 @@ video.addEventListener("loadedmetadata", () => {
   // کنترل پخش و توقف
   video.addEventListener("play", updateButton);
   video.addEventListener("pause", updateButton);
+
+
+
+  // نمایش و مخفی‌کردن لودینگ ویدیو
+  video.addEventListener("loadstart", () => {
+    media.classList.add("is-loading");
+  });
+
+  video.addEventListener("waiting", () => {
+    media.classList.add("is-loading");
+  });
+
+  video.addEventListener("stalled", () => {
+    media.classList.add("is-loading");
+  });
+
+  video.addEventListener("canplay", () => {
+    media.classList.remove("is-loading");
+  });
+
+  video.addEventListener("playing", () => {
+    media.classList.remove("is-loading");
+  });
+
+  video.addEventListener("pause", () => {
+    media.classList.remove("is-loading");
+  });
+
+  video.addEventListener("error", () => {
+    media.classList.remove("is-loading");
+  });
 
   async function playVideo() {
     loadVideo();
