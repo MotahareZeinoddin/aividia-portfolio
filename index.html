@@ -1495,6 +1495,7 @@
 
 .nav-search-btn {
   width: 39px;
+  
   height: 39px;
   flex: 0 0 39px;
   display: flex;
@@ -2040,6 +2041,7 @@
   .nav-wrap .nav-search-group {
     width: 330px;
     flex: 0 0 330px;
+    margin-left: 50px;
     height: 45px;
   }
 
@@ -2856,6 +2858,111 @@
   }
 }
 
+
+
+/* ===== ABOUT ME SECTION ===== */
+
+.about-section {
+  position: relative;
+  max-width: 1150px;
+  margin: 70px auto;
+  padding: 55px 45px;
+   font-family: "Vazirmatn", sans-serif;
+  border: 1px solid rgba(218,184,127,.38);
+  border-radius: 22px;
+ 
+background:
+  repeating-linear-gradient(
+    135deg,
+    transparent 0px,
+    transparent 34px,
+    rgba(218,184,127,.055) 35px,
+    transparent 37px
+  ),
+  radial-gradient(
+    ellipse at top right,
+    rgba(111,35,57,.38),
+    transparent 60%
+  ),
+  linear-gradient(
+    145deg,
+    rgba(56,19,35,.95),
+    rgba(18,10,14,.98)
+  );
+
+  box-shadow: 0 15px 45px rgba(0,0,0,.35),
+              0 0 25px rgba(218,184,127,.08);
+  scroll-margin-top: 100px;
+}
+
+.about-heading {
+  text-align: center;
+  margin-bottom: 38px;
+}
+
+.about-heading span {
+  color: #d6b477;
+  font-size: 11px;
+  letter-spacing: 5px;
+}
+
+.about-heading h2 {
+  color: #f2d9a6;
+  font-size: clamp(25px, 4vw, 36px);
+  margin: 12px 0;
+}
+
+.about-card {
+  padding: 28px 30px;
+  border: 1px solid rgba(218,184,127,.18);
+  border-radius: 15px;
+  background: rgba(255,255,255,.025);
+  margin-bottom: 20px;
+}
+
+.about-card h3 {
+  color: #e5c58e;
+  font-size: 19px;
+  margin: 0 0 18px;
+}
+
+.about-card p {
+  color: #c9bec0;
+  font-size: 13px;
+  line-height: 2.3;
+  margin: 0;
+}
+
+.about-en {
+  direction: ltr;
+  text-align: left;
+}
+
+.about-fa {
+  direction: rtl;
+  text-align: right;
+}
+
+.about-quote {
+  text-align: center;
+  color: #e5c58e;
+  font-size: 15px;
+  line-height: 2;
+  margin-top: 30px;
+  font-weight: 600;
+}
+
+@media (max-width: 650px) {
+  .about-section {
+    margin: 55px 15px;
+    padding: 32px 17px;
+  }
+
+  .about-card {
+    padding: 22px 18px;
+  }
+}
+
 </style>
 
 
@@ -2883,7 +2990,9 @@
       <a href="#portfolio">نمونه آثار</a>
       <a href="#services">خدمات</a>
       <a href="#process">فرایند خلق</a>
+      <a href="#about-me">درباره من</a>
       <a href="#contact">همکاری</a>
+      
     </div>
 
     <div class="nav-search-group">
@@ -3530,6 +3639,40 @@
       </div>
     </section>
 
+<section class="about-section" id="about-me">
+
+  <div class="about-heading">
+    
+    <h2>درباره من | ABOUT ME</h2>
+  </div>
+
+  <!-- English Version -->
+  <div class="about-card about-en">
+    <h3>Technology, Creativity & Innovation</h3>
+
+    <p>
+
+I am a Computer Science graduate working in AI-powered visual content creation. My creative process spans idea generation, concept development, scriptwriting, storyboarding, prompt engineering, AI image generation, animation, and cinematic video production.
+
+I also work in designing and developing modern, responsive websites using React and Node.js, and have experience in game development. I hold a university-issued certificate in Artificial Intelligence and strive to combine technical knowledge with creativity to transform ideas into engaging and innovative digital experiences. </p>
+  </div>
+
+  <div class="about-card about-fa">
+    <h3>فناوری، خلاقیت و نوآوری</h3>
+
+    <p>
+     من فارغ‌التحصیل رشته کامپیوتر هستم و در زمینه تولید محتوای بصری با هوش مصنوعی فعالیت می‌کنم. فرایند کاری من از ایده‌پردازی، طراحی کانسپت و سناریونویسی آغاز می‌شود و تا طراحی استوری‌بورد، مهندسی پرامپت، تولید تصویر، انیمیشن و خلق ویدیوهای سینمایی ادامه پیدا می‌کند.
+
+همچنین در زمینه طراحی و توسعه وب‌سایت‌های مدرن و واکنش‌گرا با استفاده از React و Node.js فعالیت دارم و در حوزه بازی‌سازی نیز تجربه کسب کرده‌ام. دارنده گواهی‌نامه دانشگاهی دوره هوش مصنوعی هستم و تلاش می‌کنم با ترکیب دانش فنی و خلاقیت، ایده‌ها را به تجربه‌های دیجیتال جذاب و نوآورانه تبدیل کنم. </p>
+  </div>
+
+  <div class="about-quote">
+    .Technology is my foundation. Creativity is my language. AI is my tool
+    
+  </div>
+
+</section>
+
 <section class="contact" id="contact">
   <div class="container">
     <div class="eyebrow">LET'S CREATE SOMETHING</div>
@@ -3541,6 +3684,7 @@
       و تجربه‌های بصری تازه، درخواستت را برایم ارسال کن.
     </p>
 
+    
     <form id="contactForm" class="contact-form">
 
       <input type="hidden" name="access_key"
